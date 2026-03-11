@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* ─── Tailwind v4 Theme Tokens ───────────────────── */
+@theme {
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-display: 'Outfit', system-ui, sans-serif;
+
+    --color-primary-50: #f0f4ff;
+    --color-primary-100: #e0eaff;
+    --color-primary-200: #c7d7fd;
+    --color-primary-300: #a4bbfb;
+    --color-primary-400: #7b95f6;
+    --color-primary-500: #5a6ef0;
+    --color-primary-600: #4450e4;
+    --color-primary-700: #3740ca;
+    --color-primary-800: #2f35a3;
+    --color-primary-900: #2c3282;
+
+    --color-gold-300: #f6d860;
+    --color-gold-400: #f0c843;
+    --color-gold-500: #d4a017;
+    --color-gold-600: #b8870a;
+
+    --color-dark-600: #232438;
+    --color-dark-700: #181929;
+    --color-dark-800: #10111f;
+    --color-dark-900: #0a0b14;
+}
+
+/* ─── Base ───────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+}
+
+body {
+    background-color: #0a0b14;
+    color: #f3f4f6;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ─── Glass Card ─────────────────────────────────── */
+.glass-card {
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ─── Buttons ────────────────────────────────────── */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: #fff;
+    background: linear-gradient(135deg, #5a6ef0, #3740ca);
+    box-shadow: 0 4px 20px rgba(90, 110, 240, 0.35);
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: scale(1.04);
+    box-shadow: 0 8px 28px rgba(90, 110, 240, 0.5);
+}
+
+.btn-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: #0a0b14;
+    background: linear-gradient(135deg, #f6d860, #d4a017);
+    box-shadow: 0 4px 20px rgba(212, 160, 23, 0.35);
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-gold:hover {
+    transform: scale(1.04);
+    box-shadow: 0 8px 28px rgba(212, 160, 23, 0.5);
+}
+
+/* ─── Typography ─────────────────────────────────── */
+.gradient-text {
+    background: linear-gradient(135deg, #7b95f6, #f0c843);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+}
+
+/* ─── Form Input ─────────────────────────────────── */
+.input-field {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    color: #ffffff;
+    font-size: 0.875rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-field::placeholder {
+    color: #6b7280;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: #5a6ef0;
+    box-shadow: 0 0 0 3px rgba(90, 110, 240, 0.25);
+}
+
+/* ─── Nav ────────────────────────────────────────── */
+.nav-link {
+    color: #d1d5db;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.nav-link:hover {
+    color: #fff;
+}
+
+/* ─── Toast ──────────────────────────────────────── */
+.toast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 9999;
+    padding: 0.875rem 1.5rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    animation: fadeIn 0.3s ease-out both;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.toast-success {
+    background: #15803d;
+    color: #fff;
+}
+
+.toast-error {
+    background: #b91c1c;
+    color: #fff;
+}
+
+.toast-info {
+    background: #3740ca;
+    color: #fff;
+}
+
+/* ─── Animations ─────────────────────────────────── */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.6s ease-out both;
+}
+
+.animate-slide-down {
+    animation: slideDown 0.4s ease-out both;
+}
+
+.hover-glow:hover {
+    box-shadow: 0 0 32px rgba(90, 110, 240, 0.5);
+    transition: box-shadow 0.3s ease;
+}
+
+.divider {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 3rem 0;
+}

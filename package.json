@@ -1,0 +1,17 @@
+{
+    "name": "da-ventures",
+    "version": "1.0.0",
+    "description": "DA Ventures MERN Stack Website",
+    "scripts": {
+        "dev": "concurrently \"npm run server\" \"npm run client\"",
+        "server": "cd backend && npm run dev",
+        "client": "cd frontend && npm run dev",
+        "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install"
+    },
+    "keywords": [],
+    "author": "DA Ventures",
+    "license": "ISC",
+    "devDependencies": {
+        "concurrently": "^9.1.2"
+    }
+}

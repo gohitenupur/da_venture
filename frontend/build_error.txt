@@ -1,0 +1,22 @@
+[31m✗[39m Build failed in 3.53s
+[31merror during build:
+[31msrc/views/AdminDashboard.jsx (3:31): "RiBarChartUpLine" is not exported by "node_modules/react-icons/ri/index.mjs", imported by "src/views/AdminDashboard.jsx".[31m
+file: [36mC:/Users/HPP/OneDrive/Desktop/Nupur/practice/frontend/src/views/AdminDashboard.jsx:3:31[31m
+[33m
+1: import React from 'react'
+2: import {
+3:     RiMailLine, RiUserAddLine, RiBarChartUpLine,
+                                  ^
+4:     RiShieldCheckLine, RiFileListLine,
+5:     RiArrowUpLine, RiArrowDownLine
+[31m
+    at getRollupError (file:///C:/Users/HPP/OneDrive/Desktop/Nupur/practice/frontend/node_modules/rollup/dist/es/shared/parseAst.js:402:41)
+    at error (file:///C:/Users/HPP/OneDrive/Desktop/Nupur/practice/frontend/node_modules/rollup/dist/es/shared/parseAst.js:398:42)
+    at Module.error (file:///C:/Users/HPP/OneDrive/Desktop/Nupur/practice/frontend/node_modules/rollup/dist/es/shared/node-entry.js:17040:16)
+    at Module.traceVariable (file:///C:/Users/HPP/OneDrive/Desktop/Nupur/practice/frontend/node_modules/rollup/dist/es/shared/node-entry.js:17452:29)
+    at ModuleScope.findVariable (file:///C:/Users/HPP/OneDrive/Desktop/Nupur/practice/frontend/node_modules/rollup/dist/es/shared/node-entry.js:15070:39)
+    at Identifier.bind (file:///C:/Users/HPP/OneDrive/Desktop/Nupur/practice/frontend/node_modules/rollup/dist/es/shared/node-entry.js:5447:40)
+    at Property.bind (file:///C:/Users/HPP/OneDrive/Desktop/Nupur/practice/frontend/node_modules/rollup/dist/es/shared/node-entry.js:2829:23)
+    at ObjectExpression.bind (file:///C:/Users/HPP/OneDrive/Desktop/Nupur/practice/frontend/node_modules/rollup/dist/es/shared/node-entry.js:2825:28)
+    at VariableDeclarator.bind (file:///C:/Users/HPP/OneDrive/Desktop/Nupur/practice/frontend/node_modules/rollup/dist/es/shared/node-entry.js:2829:23)
+    at VariableDeclaration.bind (file:///C:/Users/HPP/OneDrive/Desktop/Nupur/practice/frontend/node_modules/rollup/dist/es/shared/node-entry.js:2825:28)[39m
