@@ -13,16 +13,16 @@ export default function AdminActivityLog() {
     return (
         <div className="animate-fade-in">
             <div className="glass-card" style={{ padding: '1.75rem' }}>
-                <h3 style={{ color: '#fff', fontFamily: 'Outfit,sans-serif', fontWeight: 700, fontSize: '1rem', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <h3 style={{ color: 'var(--text-heading)', fontFamily: 'Outfit,sans-serif', fontWeight: 700, fontSize: '1rem', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                     <RiTimeLine size={18} color="#7b95f6" /> Audit Trail
                 </h3>
-                <p style={{ color: '#6b7280', fontSize: '0.78rem', marginBottom: '1.5rem' }}>
+                <p style={{ color: 'var(--subtle-text)', fontSize: '0.78rem', marginBottom: '1.5rem' }}>
                     All admin and system actions are logged below. Per POLICY.md, audit trails are maintained for all sensitive changes.
                 </p>
                 <div>
                     {recentActivity.map((a, i) => {
                         const Icon = typeIcons[a.type] || RiFileListLine
-                        const color = typeColors[a.type] || '#9ca3af'
+                        const color = typeColors[a.type] || 'var(--text-muted)'
                         const label = typeLabels[a.type] || a.type
                         return (
                             <div key={a.id} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.875rem', padding: '1rem 0', borderBottom: i < recentActivity.length - 1 ? '1px solid rgba(255,255,255,0.05)' : 'none' }}>
@@ -32,7 +32,7 @@ export default function AdminActivityLog() {
                                 <div style={{ flex: 1 }}>
                                     <p style={{ color: '#e5e7eb', fontSize: '0.875rem', margin: 0, fontWeight: 500 }}>{a.action}</p>
                                     <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.3rem', alignItems: 'center' }}>
-                                        <span style={{ color: '#6b7280', fontSize: '0.72rem' }}>{a.time}</span>
+                                        <span style={{ color: 'var(--subtle-text)', fontSize: '0.72rem' }}>{a.time}</span>
                                         <span style={{ background: `${color}20`, color, fontSize: '0.65rem', fontWeight: 700, padding: '0.1rem 0.5rem', borderRadius: 100, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{label}</span>
                                     </div>
                                 </div>

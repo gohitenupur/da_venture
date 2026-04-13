@@ -11,8 +11,10 @@ export const protect = async (req, res, next) => {
         try {
             token = req.headers.authorization.split(' ')[1];
 
-            // Verify token
-            const decoded = jwt.verify(token, process.env.JWT_SECRET || 'thisisthesecretkeyformockrlstoken');
+            if (!process.env.JWT_SECRET) {
+                throw new Error('Server misconfiguration: JWT_SECRET missing.');
+            }
+            const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
             // Attach mock user session to request (In real app, fetch from DB)
             req.user = {

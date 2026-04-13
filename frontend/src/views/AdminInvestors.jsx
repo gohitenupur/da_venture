@@ -248,7 +248,7 @@ export default function AdminInvestors() {
             {/* Toolbar */}
             <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
                 <div style={{ position: 'relative', maxWidth: 280, flex: 1 }}>
-                    <RiSearchLine size={16} color="#6b7280" style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
+                    <RiSearchLine size={16} color="var(--subtle-text)" style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
                     <input className="input-field" placeholder="Search by name, email or PAN..." value={search}
                         onChange={e => setSearch(e.target.value)} style={{ paddingLeft: '2.25rem' }} />
                 </div>
@@ -257,7 +257,7 @@ export default function AdminInvestors() {
                         <button key={f} onClick={() => setFilter(f)} style={{
                             padding: '0.45rem 1rem', borderRadius: 100, border: '1px solid rgba(255,255,255,0.1)',
                             background: filter === f ? 'rgba(90,110,240,0.2)' : 'rgba(255,255,255,0.04)',
-                            color: filter === f ? '#7b95f6' : '#9ca3af',
+                            color: filter === f ? '#7b95f6' : 'var(--text-muted)',
                             fontSize: '0.78rem', fontWeight: 600, cursor: 'pointer', textTransform: 'capitalize',
                         }}>{f}</button>
                     ))}
@@ -265,18 +265,18 @@ export default function AdminInvestors() {
 
                 <button
                     onClick={() => setShowAddInvestor(true)}
-                    style={{ marginLeft: 'auto', background: 'linear-gradient(135deg,#5a6ef0,#7b95f6)', color: '#fff', border: 'none', padding: '0.5rem 1rem', borderRadius: 8, fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
+                    style={{ marginLeft: 'auto', background: 'linear-gradient(135deg,#5a6ef0,#7b95f6)', color: 'var(--text-heading)', border: 'none', padding: '0.5rem 1rem', borderRadius: 8, fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
                 >
                     <RiAddLine size={16} /> Add New Investor
                 </button>
 
-                <span style={{ color: '#6b7280', fontSize: '0.78rem' }}>{filtered.length} investors</span>
+                <span style={{ color: 'var(--subtle-text)', fontSize: '0.78rem' }}>{filtered.length} investors</span>
             </div>
 
             {/* Table */}
             <div className="glass-card" style={{ overflowX: 'auto', minHeight: 400 }}>
                 {loading ? (
-                    <div style={{ padding: '4rem', textAlign: 'center', color: '#9ca3af', fontFamily: 'Outfit,sans-serif' }}>Loading investors...</div>
+                    <div style={{ padding: '4rem', textAlign: 'center', color: 'var(--text-muted)', fontFamily: 'Outfit,sans-serif' }}>Loading investors...</div>
                 ) : error ? (
                     <div style={{ padding: '4rem', textAlign: 'center', color: '#f87171', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
                         <RiErrorWarningLine size={40} />
@@ -287,7 +287,7 @@ export default function AdminInvestors() {
                         <thead>
                             <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
                                 {['Name', 'Email/Phone', 'KYC Status', 'Risk Profile', 'Total AUM', 'Joined', 'Actions'].map(h => (
-                                    <th key={h} style={{ color: '#6b7280', fontSize: '0.72rem', fontWeight: 600, textAlign: 'left', padding: '1rem 1.25rem', textTransform: 'uppercase', letterSpacing: '0.05em', whiteSpace: 'nowrap' }}>{h}</th>
+                                    <th key={h} style={{ color: 'var(--subtle-text)', fontSize: '0.72rem', fontWeight: 600, textAlign: 'left', padding: '1rem 1.25rem', textTransform: 'uppercase', letterSpacing: '0.05em', whiteSpace: 'nowrap' }}>{h}</th>
                                 ))}
                             </tr>
                         </thead>
@@ -299,20 +299,20 @@ export default function AdminInvestors() {
                                         onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.03)'}
                                         onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
                                         onClick={() => fetchInvestorDetails(row.id)}>
-                                        <td style={{ color: '#fff', fontWeight: 600, fontSize: '0.875rem', padding: '0.9rem 1.25rem', whiteSpace: 'nowrap' }}>
+                                        <td style={{ color: 'var(--text-heading)', fontWeight: 600, fontSize: '0.875rem', padding: '0.9rem 1.25rem', whiteSpace: 'nowrap' }}>
                                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                                                <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'linear-gradient(135deg,#5a6ef0,#d4a017)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: 700, color: '#fff' }}>
+                                                <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'linear-gradient(135deg,#5a6ef0,#d4a017)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-heading)' }}>
                                                     {row.name.charAt(0).toUpperCase()}
                                                 </div>
                                                 <div>
                                                     {row.name}
-                                                    {row.panNumber && <div style={{ fontSize: '0.65rem', color: '#6b7280', marginTop: 2 }}>PAN: {row.panNumber}</div>}
+                                                    {row.panNumber && <div style={{ fontSize: '0.65rem', color: 'var(--subtle-text)', marginTop: 2 }}>PAN: {row.panNumber}</div>}
                                                 </div>
                                             </div>
                                         </td>
-                                        <td style={{ color: '#9ca3af', fontSize: '0.82rem', padding: '0.9rem 1.25rem' }}>
+                                        <td style={{ color: 'var(--text-muted)', fontSize: '0.82rem', padding: '0.9rem 1.25rem' }}>
                                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', marginBottom: 2 }}><RiMailLine size={13} style={{ flexShrink: 0 }} />{row.email}</div>
-                                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.75rem', color: '#6b7280' }}><RiPhoneLine size={13} style={{ flexShrink: 0 }} />{row.phone}</div>
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.75rem', color: 'var(--subtle-text)' }}><RiPhoneLine size={13} style={{ flexShrink: 0 }} />{row.phone}</div>
                                         </td>
                                         <td style={{ padding: '0.9rem 1.25rem' }}>
                                             <span style={{ background: s.bg, color: s.color, border: `1px solid ${s.color}40`, borderRadius: 100, padding: '0.2rem 0.75rem', fontSize: '0.72rem', fontWeight: 700, whiteSpace: 'nowrap' }}>
@@ -321,7 +321,7 @@ export default function AdminInvestors() {
                                         </td>
                                         <td style={{ color: '#d1d5db', fontSize: '0.82rem', padding: '0.9rem 1.25rem', whiteSpace: 'nowrap' }}>{row.riskProfile}</td>
                                         <td style={{ color: '#10b981', fontWeight: 700, fontSize: '0.84rem', padding: '0.9rem 1.25rem', whiteSpace: 'nowrap' }}>{formatCurrency(row.totalAUM)}</td>
-                                        <td style={{ color: '#6b7280', fontSize: '0.78rem', padding: '0.9rem 1.25rem', whiteSpace: 'nowrap' }}>{row.date}</td>
+                                        <td style={{ color: 'var(--subtle-text)', fontSize: '0.78rem', padding: '0.9rem 1.25rem', whiteSpace: 'nowrap' }}>{row.date}</td>
                                         <td style={{ padding: '0.9rem 1.25rem', textAlign: 'center' }}>
                                             <button onClick={(e) => { e.stopPropagation(); fetchInvestorDetails(row.id); }} style={{ background: 'rgba(90,110,240,0.1)', color: '#7b95f6', border: '1px solid rgba(90,110,240,0.2)', borderRadius: 8, padding: '0.4rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }} onMouseEnter={e => e.currentTarget.style.background = 'rgba(90,110,240,0.2)'} onMouseLeave={e => e.currentTarget.style.background = 'rgba(90,110,240,0.1)'} title="View Details">
                                                 <RiEyeLine size={14} />
@@ -342,22 +342,22 @@ export default function AdminInvestors() {
             {selectedInvestor && (
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(4px)', zIndex: 999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }} onClick={() => setSelectedInvestor(null)}>
                     <div style={{ width: '100%', maxWidth: 800, maxHeight: '90vh', overflowY: 'auto', position: 'relative' }} className="glass-card animate-fade-in" onClick={e => e.stopPropagation()}>
-                        <button onClick={() => setSelectedInvestor(null)} style={{ position: 'absolute', top: '1.25rem', right: '1.25rem', background: 'rgba(255,255,255,0.1)', border: 'none', color: '#fff', width: 32, height: 32, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 10 }}>
+                        <button onClick={() => setSelectedInvestor(null)} style={{ position: 'absolute', top: '1.25rem', right: '1.25rem', background: 'var(--border-color)', border: 'none', color: 'var(--text-heading)', width: 32, height: 32, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 10 }}>
                             <RiCloseLine size={20} />
                         </button>
 
                         {loadingDetails ? (
-                            <div style={{ padding: '4rem', textAlign: 'center', color: '#9ca3af' }}>Loading details...</div>
+                            <div style={{ padding: '4rem', textAlign: 'center', color: 'var(--text-muted)' }}>Loading details...</div>
                         ) : investorDetails ? (
                             <div>
                                 <div style={{ padding: '2rem', borderBottom: '1px solid rgba(255,255,255,0.07)', background: 'rgba(90,110,240,0.03)' }}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-                                        <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'linear-gradient(135deg,#5a6ef0,#d4a017)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', fontWeight: 700, color: '#fff' }}>
+                                        <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'linear-gradient(135deg,#5a6ef0,#d4a017)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', fontWeight: 700, color: 'var(--text-heading)' }}>
                                             {investorDetails.investor.name.charAt(0).toUpperCase()}
                                         </div>
                                         <div>
-                                            <h2 style={{ fontSize: '1.75rem', color: '#fff', margin: '0 0 0.5rem', fontFamily: 'Outfit,sans-serif' }}>{investorDetails.investor.name}</h2>
-                                            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', color: '#9ca3af', fontSize: '0.85rem' }}>
+                                            <h2 style={{ fontSize: '1.75rem', color: 'var(--text-heading)', margin: '0 0 0.5rem', fontFamily: 'Outfit,sans-serif' }}>{investorDetails.investor.name}</h2>
+                                            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
                                                 <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}><RiMailLine size={15} />{investorDetails.investor.email}</span>
                                                 {investorDetails.investor.phone && <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}><RiPhoneLine size={15} />{investorDetails.investor.phone}</span>}
                                             </div>
@@ -368,72 +368,72 @@ export default function AdminInvestors() {
                                     {/* Sidebar Info */}
                                     <div>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                                            <h3 style={{ color: '#fff', fontSize: '1rem', fontFamily: 'Outfit,sans-serif', margin: 0 }}>Profile Details</h3>
+                                            <h3 style={{ color: 'var(--text-heading)', fontSize: '1rem', fontFamily: 'Outfit,sans-serif', margin: 0 }}>Profile Details</h3>
                                             {!editingProfile ? (
-                                                <button onClick={() => setEditingProfile(true)} style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.1)', color: '#fff', padding: '0.2rem 0.75rem', borderRadius: 6, fontSize: '0.75rem', cursor: 'pointer' }}>Edit</button>
+                                                <button onClick={() => setEditingProfile(true)} style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.1)', color: 'var(--text-heading)', padding: '0.2rem 0.75rem', borderRadius: 6, fontSize: '0.75rem', cursor: 'pointer' }}>Edit</button>
                                             ) : (
                                                 <div style={{ display: 'flex', gap: '0.5rem' }}>
-                                                    <button onClick={() => setEditingProfile(false)} style={{ background: 'transparent', border: 'none', color: '#9ca3af', fontSize: '0.75rem', cursor: 'pointer' }}>Cancel</button>
-                                                    <button onClick={handleUpdateProfile} disabled={actionLoading} style={{ background: '#5a6ef0', border: 'none', color: '#fff', padding: '0.2rem 0.75rem', borderRadius: 6, fontSize: '0.75rem', cursor: actionLoading ? 'default' : 'pointer', opacity: actionLoading ? 0.7 : 1 }}>Save</button>
+                                                    <button onClick={() => setEditingProfile(false)} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', fontSize: '0.75rem', cursor: 'pointer' }}>Cancel</button>
+                                                    <button onClick={handleUpdateProfile} disabled={actionLoading} style={{ background: '#5a6ef0', border: 'none', color: 'var(--text-heading)', padding: '0.2rem 0.75rem', borderRadius: 6, fontSize: '0.75rem', cursor: actionLoading ? 'default' : 'pointer', opacity: actionLoading ? 0.7 : 1 }}>Save</button>
                                                 </div>
                                             )}
                                         </div>
-                                        <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: 12, padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                                        <div style={{ background: 'var(--stat-bg)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: 12, padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                                             <div>
-                                                <div style={{ fontSize: '0.7rem', color: '#6b7280', marginBottom: 4 }}>KYC Status</div>
+                                                <div style={{ fontSize: '0.7rem', color: 'var(--subtle-text)', marginBottom: 4 }}>KYC Status</div>
                                                 {editingProfile ? (
                                                     <select className="input-field" style={{ padding: '0.4rem', fontSize: '0.85rem' }} value={editForm.kycStatus} onChange={e => setEditForm({ ...editForm, kycStatus: e.target.value })}>
-                                                        <option value="Pending" style={{ background: '#1f2937', color: '#fff' }}>Pending</option>
-                                                        <option value="Submitted" style={{ background: '#1f2937', color: '#fff' }}>Submitted</option>
-                                                        <option value="Verified" style={{ background: '#1f2937', color: '#fff' }}>Verified</option>
-                                                        <option value="Rejected" style={{ background: '#1f2937', color: '#fff' }}>Rejected</option>
+                                                        <option value="Pending" style={{ background: '#1f2937', color: 'var(--text-heading)' }}>Pending</option>
+                                                        <option value="Submitted" style={{ background: '#1f2937', color: 'var(--text-heading)' }}>Submitted</option>
+                                                        <option value="Verified" style={{ background: '#1f2937', color: 'var(--text-heading)' }}>Verified</option>
+                                                        <option value="Rejected" style={{ background: '#1f2937', color: 'var(--text-heading)' }}>Rejected</option>
                                                     </select>
                                                 ) : (
-                                                    <div style={{ color: '#fff', fontSize: '0.85rem', fontWeight: 600 }}>{investorDetails.investor.kycStatus}</div>
+                                                    <div style={{ color: 'var(--text-heading)', fontSize: '0.85rem', fontWeight: 600 }}>{investorDetails.investor.kycStatus}</div>
                                                 )}
                                             </div>
                                             <div>
-                                                <div style={{ fontSize: '0.7rem', color: '#6b7280', marginBottom: 4 }}>Risk Profile</div>
+                                                <div style={{ fontSize: '0.7rem', color: 'var(--subtle-text)', marginBottom: 4 }}>Risk Profile</div>
                                                 {editingProfile ? (
                                                     <select className="input-field" style={{ padding: '0.4rem', fontSize: '0.85rem' }} value={editForm.riskProfile} onChange={e => setEditForm({ ...editForm, riskProfile: e.target.value })}>
-                                                        <option value="Not Assessed" style={{ background: '#1f2937', color: '#fff' }}>Not Assessed</option>
-                                                        <option value="Low" style={{ background: '#1f2937', color: '#fff' }}>Low</option>
-                                                        <option value="Moderate" style={{ background: '#1f2937', color: '#fff' }}>Moderate</option>
-                                                        <option value="High" style={{ background: '#1f2937', color: '#fff' }}>High</option>
-                                                        <option value="Very High" style={{ background: '#1f2937', color: '#fff' }}>Very High</option>
+                                                        <option value="Not Assessed" style={{ background: '#1f2937', color: 'var(--text-heading)' }}>Not Assessed</option>
+                                                        <option value="Low" style={{ background: '#1f2937', color: 'var(--text-heading)' }}>Low</option>
+                                                        <option value="Moderate" style={{ background: '#1f2937', color: 'var(--text-heading)' }}>Moderate</option>
+                                                        <option value="High" style={{ background: '#1f2937', color: 'var(--text-heading)' }}>High</option>
+                                                        <option value="Very High" style={{ background: '#1f2937', color: 'var(--text-heading)' }}>Very High</option>
                                                     </select>
                                                 ) : (
-                                                    <div style={{ color: '#fff', fontSize: '0.85rem', fontWeight: 600 }}>{investorDetails.investor.riskProfile}</div>
+                                                    <div style={{ color: 'var(--text-heading)', fontSize: '0.85rem', fontWeight: 600 }}>{investorDetails.investor.riskProfile}</div>
                                                 )}
                                             </div>
                                             <div>
-                                                <div style={{ fontSize: '0.7rem', color: '#6b7280', marginBottom: 4 }}>PAN Number</div>
-                                                <div style={{ color: '#fff', fontSize: '0.85rem', fontWeight: 600 }}>{investorDetails.investor.panNumber || 'Not provided'}</div>
+                                                <div style={{ fontSize: '0.7rem', color: 'var(--subtle-text)', marginBottom: 4 }}>PAN Number</div>
+                                                <div style={{ color: 'var(--text-heading)', fontSize: '0.85rem', fontWeight: 600 }}>{investorDetails.investor.panNumber || 'Not provided'}</div>
                                             </div>
                                             <div>
-                                                <div style={{ fontSize: '0.7rem', color: '#6b7280', marginBottom: 4 }}>Joined Date</div>
-                                                <div style={{ color: '#fff', fontSize: '0.85rem', fontWeight: 600 }}>{new Date(investorDetails.investor.createdAt).toLocaleDateString()}</div>
+                                                <div style={{ fontSize: '0.7rem', color: 'var(--subtle-text)', marginBottom: 4 }}>Joined Date</div>
+                                                <div style={{ color: 'var(--text-heading)', fontSize: '0.85rem', fontWeight: 600 }}>{new Date(investorDetails.investor.createdAt).toLocaleDateString()}</div>
                                             </div>
                                         </div>
 
-                                        <h3 style={{ color: '#fff', fontSize: '1rem', marginTop: '2rem', marginBottom: '1rem', fontFamily: 'Outfit,sans-serif' }}>Notes</h3>
-                                        <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: 12, padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                                        <h3 style={{ color: 'var(--text-heading)', fontSize: '1rem', marginTop: '2rem', marginBottom: '1rem', fontFamily: 'Outfit,sans-serif' }}>Notes</h3>
+                                        <div style={{ background: 'var(--stat-bg)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: 12, padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                                             {investorDetails.investor.notes && investorDetails.investor.notes.map((note, i) => (
                                                 <div key={i} style={{ borderBottom: i < investorDetails.investor.notes.length - 1 ? '1px solid rgba(255,255,255,0.05)' : 'none', paddingBottom: i < investorDetails.investor.notes.length - 1 ? '1rem' : 0 }}>
-                                                    <div style={{ fontSize: '0.8rem', color: '#fff', marginBottom: 4 }}>{note.text}</div>
-                                                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.65rem', color: '#6b7280' }}>
+                                                    <div style={{ fontSize: '0.8rem', color: 'var(--text-heading)', marginBottom: 4 }}>{note.text}</div>
+                                                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.65rem', color: 'var(--subtle-text)' }}>
                                                         <span>{note.author || 'Admin'}</span>
                                                         <span>{new Date(note.date).toLocaleString()}</span>
                                                     </div>
                                                 </div>
                                             ))}
                                             {(!investorDetails.investor.notes || investorDetails.investor.notes.length === 0) && (
-                                                <div style={{ color: '#6b7280', fontSize: '0.8rem', textAlign: 'center' }}>No notes yet.</div>
+                                                <div style={{ color: 'var(--subtle-text)', fontSize: '0.8rem', textAlign: 'center' }}>No notes yet.</div>
                                             )}
 
                                             <div style={{ marginTop: '0.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                                                 <textarea className="input-field" placeholder="Add a note..." value={newNote} onChange={e => setNewNote(e.target.value)} style={{ minHeight: 60, padding: '0.5rem', fontSize: '0.8rem' }} />
-                                                <button onClick={handleAddNote} disabled={actionLoading || !newNote.trim()} style={{ background: 'linear-gradient(135deg,#5a6ef0,#7b95f6)', color: '#fff', border: 'none', padding: '0.4rem', borderRadius: 6, fontSize: '0.75rem', fontWeight: 600, cursor: actionLoading || !newNote.trim() ? 'default' : 'pointer', opacity: actionLoading || !newNote.trim() ? 0.5 : 1 }}>Add Note</button>
+                                                <button onClick={handleAddNote} disabled={actionLoading || !newNote.trim()} style={{ background: 'linear-gradient(135deg,#5a6ef0,#7b95f6)', color: 'var(--text-heading)', border: 'none', padding: '0.4rem', borderRadius: 6, fontSize: '0.75rem', fontWeight: 600, cursor: actionLoading || !newNote.trim() ? 'default' : 'pointer', opacity: actionLoading || !newNote.trim() ? 0.5 : 1 }}>Add Note</button>
                                             </div>
                                         </div>
                                     </div>
@@ -441,7 +441,7 @@ export default function AdminInvestors() {
                                     {/* Portfolio Info */}
                                     <div>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                                            <h3 style={{ color: '#fff', fontSize: '1rem', fontFamily: 'Outfit,sans-serif', margin: 0 }}>Portfolio</h3>
+                                            <h3 style={{ color: 'var(--text-heading)', fontSize: '1rem', fontFamily: 'Outfit,sans-serif', margin: 0 }}>Portfolio</h3>
                                             <button onClick={() => setShowAddPortfolio(!showAddPortfolio)} style={{ background: 'rgba(90,110,240,0.1)', color: '#7b95f6', border: '1px solid rgba(90,110,240,0.2)', padding: '0.3rem 0.75rem', borderRadius: 8, fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                                                 {showAddPortfolio ? <RiCloseLine size={14} /> : <RiAddLine size={14} />} {showAddPortfolio ? 'Cancel' : 'Add Portfolio'}
                                             </button>
@@ -449,22 +449,22 @@ export default function AdminInvestors() {
 
                                         {showAddPortfolio && (
                                             <div style={{ background: 'rgba(90,110,240,0.05)', border: '1px solid rgba(90,110,240,0.2)', borderRadius: 12, padding: '1.25rem', marginBottom: '1rem' }} className="animate-fade-in">
-                                                <h4 style={{ color: '#fff', margin: '0 0 1rem', fontSize: '0.9rem' }}>Record New Investment</h4>
+                                                <h4 style={{ color: 'var(--text-heading)', margin: '0 0 1rem', fontSize: '0.9rem' }}>Record New Investment</h4>
                                                 <form onSubmit={handleAddPortfolio} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                                                     <div>
-                                                        <label style={{ display: 'block', fontSize: '0.75rem', color: '#9ca3af', marginBottom: '0.4rem' }}>Investment Plan</label>
+                                                        <label style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.4rem' }}>Investment Plan</label>
                                                         <select required className="input-field" value={portfolioForm.planId} onChange={e => setPortfolioForm({ ...portfolioForm, planId: e.target.value })}>
-                                                            <option value="" style={{ background: '#1f2937', color: '#fff' }}>Select a plan</option>
+                                                            <option value="" style={{ background: '#1f2937', color: 'var(--text-heading)' }}>Select a plan</option>
                                                             {plans.map(p => (
-                                                                <option key={p._id} value={p._id} style={{ background: '#1f2937', color: '#fff' }}>{p.name} ({p.targetReturn})</option>
+                                                                <option key={p._id} value={p._id} style={{ background: '#1f2937', color: 'var(--text-heading)' }}>{p.name} ({p.targetReturn})</option>
                                                             ))}
                                                         </select>
                                                     </div>
                                                     <div>
-                                                        <label style={{ display: 'block', fontSize: '0.75rem', color: '#9ca3af', marginBottom: '0.4rem' }}>Invested Amount (INR)</label>
+                                                        <label style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.4rem' }}>Invested Amount (INR)</label>
                                                         <input required type="number" min="0" className="input-field" placeholder="e.g. 500000" value={portfolioForm.investedAmount} onChange={e => setPortfolioForm({ ...portfolioForm, investedAmount: e.target.value })} />
                                                     </div>
-                                                    <button type="submit" disabled={actionLoading} style={{ background: 'linear-gradient(135deg,#5a6ef0,#d4a017)', color: '#fff', border: 'none', padding: '0.75rem', borderRadius: 8, fontWeight: 600, marginTop: '0.5rem', cursor: actionLoading ? 'default' : 'pointer', opacity: actionLoading ? 0.7 : 1 }}>
+                                                    <button type="submit" disabled={actionLoading} style={{ background: 'linear-gradient(135deg,#5a6ef0,#d4a017)', color: 'var(--text-heading)', border: 'none', padding: '0.75rem', borderRadius: 8, fontWeight: 600, marginTop: '0.5rem', cursor: actionLoading ? 'default' : 'pointer', opacity: actionLoading ? 0.7 : 1 }}>
                                                         {actionLoading ? 'Saving...' : 'Save Investment'}
                                                     </button>
                                                 </form>
@@ -474,23 +474,23 @@ export default function AdminInvestors() {
                                         {investorDetails.portfolios && investorDetails.portfolios.length > 0 ? (
                                             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                                                 {investorDetails.portfolios.map(p => (
-                                                    <div key={p._id} style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: 12, padding: '1.25rem' }}>
+                                                    <div key={p._id} style={{ background: 'var(--stat-bg)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: 12, padding: '1.25rem' }}>
                                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
                                                             <div>
                                                                 <div style={{ color: '#7b95f6', fontWeight: 700, fontSize: '1.05rem', marginBottom: 4 }}>{p.plan?.name || 'Unknown Plan'}</div>
-                                                                <div style={{ fontSize: '0.75rem', color: '#9ca3af' }}>Target Return: {p.plan?.targetReturn || 'N/A'}</div>
+                                                                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Target Return: {p.plan?.targetReturn || 'N/A'}</div>
                                                             </div>
-                                                            <div style={{ padding: '0.25rem 0.75rem', background: p.status === 'Active' ? 'rgba(16,185,129,0.1)' : 'rgba(255,255,255,0.05)', color: p.status === 'Active' ? '#10b981' : '#9ca3af', borderRadius: 100, fontSize: '0.7rem', fontWeight: 600 }}>
+                                                            <div style={{ padding: '0.25rem 0.75rem', background: p.status === 'Active' ? 'rgba(16,185,129,0.1)' : 'var(--input-bg)', color: p.status === 'Active' ? '#10b981' : 'var(--text-muted)', borderRadius: 100, fontSize: '0.7rem', fontWeight: 600 }}>
                                                                 {p.status}
                                                             </div>
                                                         </div>
                                                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', background: 'rgba(0,0,0,0.2)', padding: '1rem', borderRadius: 8 }}>
                                                             <div>
-                                                                <div style={{ fontSize: '0.7rem', color: '#6b7280', marginBottom: 2 }}>Invested Amount</div>
-                                                                <div style={{ color: '#fff', fontSize: '1.1rem', fontWeight: 700 }}>{formatCurrency(p.investedAmount)}</div>
+                                                                <div style={{ fontSize: '0.7rem', color: 'var(--subtle-text)', marginBottom: 2 }}>Invested Amount</div>
+                                                                <div style={{ color: 'var(--text-heading)', fontSize: '1.1rem', fontWeight: 700 }}>{formatCurrency(p.investedAmount)}</div>
                                                             </div>
                                                             <div>
-                                                                <div style={{ fontSize: '0.7rem', color: '#6b7280', marginBottom: 2 }}>Current Value</div>
+                                                                <div style={{ fontSize: '0.7rem', color: 'var(--subtle-text)', marginBottom: 2 }}>Current Value</div>
                                                                 <div style={{ color: '#10b981', fontSize: '1.1rem', fontWeight: 700 }}>{formatCurrency(p.currentValue)}</div>
                                                             </div>
                                                         </div>
@@ -498,9 +498,9 @@ export default function AdminInvestors() {
                                                 ))}
                                             </div>
                                         ) : (
-                                            <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px dashed rgba(255,255,255,0.1)', borderRadius: 12, padding: '3rem', textAlign: 'center' }}>
+                                            <div style={{ background: 'var(--stat-bg)', border: '1px dashed rgba(255,255,255,0.1)', borderRadius: 12, padding: '3rem', textAlign: 'center' }}>
                                                 <RiBriefcaseLine size={32} color="#4b5563" style={{ marginBottom: '1rem' }} />
-                                                <div style={{ color: '#9ca3af', fontSize: '0.9rem' }}>No active portfolio investments yet.</div>
+                                                <div style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>No active portfolio investments yet.</div>
                                             </div>
                                         )}
                                     </div>
@@ -517,60 +517,60 @@ export default function AdminInvestors() {
             {showAddInvestor && (
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(4px)', zIndex: 999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
                     <div style={{ width: '100%', maxWidth: 500, position: 'relative' }} className="glass-card animate-fade-in">
-                        <button onClick={() => setShowAddInvestor(false)} style={{ position: 'absolute', top: '1rem', right: '1rem', background: 'rgba(255,255,255,0.1)', border: 'none', color: '#fff', width: 28, height: 28, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 10 }}>
+                        <button onClick={() => setShowAddInvestor(false)} style={{ position: 'absolute', top: '1rem', right: '1rem', background: 'var(--border-color)', border: 'none', color: 'var(--text-heading)', width: 28, height: 28, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 10 }}>
                             <RiCloseLine size={18} />
                         </button>
 
                         <div style={{ padding: '1.5rem', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
-                            <h2 style={{ fontSize: '1.25rem', color: '#fff', margin: 0, fontFamily: 'Outfit,sans-serif' }}>Add New Investor</h2>
-                            <p style={{ color: '#9ca3af', fontSize: '0.8rem', margin: '0.25rem 0 0' }}>Manually onboard a new client to the platform.</p>
+                            <h2 style={{ fontSize: '1.25rem', color: 'var(--text-heading)', margin: 0, fontFamily: 'Outfit,sans-serif' }}>Add New Investor</h2>
+                            <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', margin: '0.25rem 0 0' }}>Manually onboard a new client to the platform.</p>
                         </div>
 
                         <form onSubmit={handleCreateInvestor} style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                             <div>
-                                <label style={{ display: 'block', fontSize: '0.75rem', color: '#9ca3af', marginBottom: '0.4rem' }}>Full Name *</label>
+                                <label style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.4rem' }}>Full Name *</label>
                                 <input required type="text" className="input-field" placeholder="John Doe" value={addInvestorForm.name} onChange={e => setAddInvestorForm({ ...addInvestorForm, name: e.target.value })} />
                             </div>
 
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                                 <div>
-                                    <label style={{ display: 'block', fontSize: '0.75rem', color: '#9ca3af', marginBottom: '0.4rem' }}>Email Address *</label>
+                                    <label style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.4rem' }}>Email Address *</label>
                                     <input required type="email" className="input-field" placeholder="john@example.com" value={addInvestorForm.email} onChange={e => setAddInvestorForm({ ...addInvestorForm, email: e.target.value })} />
                                 </div>
                                 <div>
-                                    <label style={{ display: 'block', fontSize: '0.75rem', color: '#9ca3af', marginBottom: '0.4rem' }}>Phone Number</label>
+                                    <label style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.4rem' }}>Phone Number</label>
                                     <input type="tel" className="input-field" placeholder="+91 9876543210" value={addInvestorForm.phone} onChange={e => setAddInvestorForm({ ...addInvestorForm, phone: e.target.value })} />
                                 </div>
                             </div>
 
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                                 <div>
-                                    <label style={{ display: 'block', fontSize: '0.75rem', color: '#9ca3af', marginBottom: '0.4rem' }}>KYC Status</label>
+                                    <label style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.4rem' }}>KYC Status</label>
                                     <select className="input-field" value={addInvestorForm.kycStatus} onChange={e => setAddInvestorForm({ ...addInvestorForm, kycStatus: e.target.value })}>
-                                        <option value="Pending" style={{ background: '#1f2937', color: '#fff' }}>Pending</option>
-                                        <option value="Submitted" style={{ background: '#1f2937', color: '#fff' }}>Submitted</option>
-                                        <option value="Verified" style={{ background: '#1f2937', color: '#fff' }}>Verified</option>
-                                        <option value="Rejected" style={{ background: '#1f2937', color: '#fff' }}>Rejected</option>
+                                        <option value="Pending" style={{ background: '#1f2937', color: 'var(--text-heading)' }}>Pending</option>
+                                        <option value="Submitted" style={{ background: '#1f2937', color: 'var(--text-heading)' }}>Submitted</option>
+                                        <option value="Verified" style={{ background: '#1f2937', color: 'var(--text-heading)' }}>Verified</option>
+                                        <option value="Rejected" style={{ background: '#1f2937', color: 'var(--text-heading)' }}>Rejected</option>
                                     </select>
                                 </div>
                                 <div>
-                                    <label style={{ display: 'block', fontSize: '0.75rem', color: '#9ca3af', marginBottom: '0.4rem' }}>Risk Profile</label>
+                                    <label style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.4rem' }}>Risk Profile</label>
                                     <select className="input-field" value={addInvestorForm.riskProfile} onChange={e => setAddInvestorForm({ ...addInvestorForm, riskProfile: e.target.value })}>
-                                        <option value="Not Assessed" style={{ background: '#1f2937', color: '#fff' }}>Not Assessed</option>
-                                        <option value="Low" style={{ background: '#1f2937', color: '#fff' }}>Low</option>
-                                        <option value="Moderate" style={{ background: '#1f2937', color: '#fff' }}>Moderate</option>
-                                        <option value="High" style={{ background: '#1f2937', color: '#fff' }}>High</option>
-                                        <option value="Very High" style={{ background: '#1f2937', color: '#fff' }}>Very High</option>
+                                        <option value="Not Assessed" style={{ background: '#1f2937', color: 'var(--text-heading)' }}>Not Assessed</option>
+                                        <option value="Low" style={{ background: '#1f2937', color: 'var(--text-heading)' }}>Low</option>
+                                        <option value="Moderate" style={{ background: '#1f2937', color: 'var(--text-heading)' }}>Moderate</option>
+                                        <option value="High" style={{ background: '#1f2937', color: 'var(--text-heading)' }}>High</option>
+                                        <option value="Very High" style={{ background: '#1f2937', color: 'var(--text-heading)' }}>Very High</option>
                                     </select>
                                 </div>
                             </div>
 
                             <div>
-                                <label style={{ display: 'block', fontSize: '0.75rem', color: '#9ca3af', marginBottom: '0.4rem' }}>PAN Number</label>
+                                <label style={{ display: 'block', fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.4rem' }}>PAN Number</label>
                                 <input type="text" className="input-field" placeholder="ABCDE1234F" style={{ textTransform: 'uppercase' }} value={addInvestorForm.panNumber} onChange={e => setAddInvestorForm({ ...addInvestorForm, panNumber: e.target.value.toUpperCase() })} />
                             </div>
 
-                            <button type="submit" disabled={actionLoading} style={{ background: 'linear-gradient(135deg,#5a6ef0,#d4a017)', color: '#fff', border: 'none', padding: '0.75rem', borderRadius: 8, fontWeight: 600, marginTop: '1rem', cursor: actionLoading ? 'default' : 'pointer', opacity: actionLoading ? 0.7 : 1 }}>
+                            <button type="submit" disabled={actionLoading} style={{ background: 'linear-gradient(135deg,#5a6ef0,#d4a017)', color: 'var(--text-heading)', border: 'none', padding: '0.75rem', borderRadius: 8, fontWeight: 600, marginTop: '1rem', cursor: actionLoading ? 'default' : 'pointer', opacity: actionLoading ? 0.7 : 1 }}>
                                 {actionLoading ? 'Creating...' : 'Create Investor'}
                             </button>
                         </form>

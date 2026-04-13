@@ -28,6 +28,46 @@
     --color-dark-900: #0a0b14;
 }
 
+:root {
+    --bg-main: #0a0b14;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --text-heading: #fff;
+    --card-bg-gradient: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+    --card-border: rgba(255, 255, 255, 0.1);
+    --hero-bg: linear-gradient(135deg,#0a0b14 0%,#181929 60%,#1a1c3a 100%);
+    --nav-bg: rgba(10,11,20,0.85);
+    --input-bg: rgba(255, 255, 255, 0.05);
+    --border-color: rgba(255, 255, 255, 0.07);
+    --stat-bg: rgba(255, 255, 255, 0.02);
+    --plan-bg: rgba(255, 255, 255, 0.01);
+    --footer-bg: rgba(10,11,20,0.95);
+    --subtle-text: #6b7280;
+    --sidebar-bg: linear-gradient(180deg, #10111f 0%, #0a0b14 100%);
+    --admin-header-bg: rgba(16,17,31,0.95);
+    --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="light"] {
+    --bg-main: #f8fafc;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --text-heading: #111827;
+    --card-bg-gradient: #ffffff;
+    --card-border: #e2e8f0;
+    --hero-bg: radial-gradient(circle at top right, #f1f5f9 0%, #e2e8f0 100%);
+    --nav-bg: rgba(255,255,255,0.85);
+    --input-bg: #f1f5f9;
+    --border-color: #e2e8f0;
+    --stat-bg: #ffffff;
+    --plan-bg: #f8fafc;
+    --footer-bg: #ffffff;
+    --subtle-text: #64748b;
+    --sidebar-bg: #ffffff;
+    --admin-header-bg: rgba(255,255,255,0.95);
+    --card-shadow: 0 4px 24px -6px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0,0,0,0.1);
+}
+
 /* ─── Base ───────────────────────────────────────── */
 *,
 *::before,
@@ -41,19 +81,21 @@ html {
 }
 
 body {
-    background-color: #0a0b14;
-    color: #f3f4f6;
+    background-color: var(--bg-main);
+    color: var(--text-main);
     min-height: 100vh;
     overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* ─── Glass Card ─────────────────────────────────── */
 .glass-card {
     border-radius: 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+    border: 1px solid var(--card-border);
+    background: var(--card-bg-gradient);
     backdrop-filter: blur(12px);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--card-shadow, 0 8px 32px rgba(0, 0, 0, 0.05));
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 /* ─── Buttons ────────────────────────────────────── */
@@ -111,20 +153,21 @@ body {
     font-family: var(--font-display);
     font-size: clamp(1.75rem, 4vw, 2.75rem);
     font-weight: 700;
-    color: #fff;
+    color: var(--text-heading);
     line-height: 1.15;
+    transition: color 0.3s ease;
 }
 
 /* ─── Form Input ─────────────────────────────────── */
 .input-field {
     width: 100%;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
     border-radius: 0.75rem;
     padding: 0.75rem 1rem;
-    color: #ffffff;
+    color: var(--text-heading);
     font-size: 0.875rem;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.3s ease, color 0.3s ease;
 }
 
 .input-field::placeholder {
@@ -139,7 +182,7 @@ body {
 
 /* ─── Nav ────────────────────────────────────────── */
 .nav-link {
-    color: #d1d5db;
+    color: var(--text-muted);
     font-size: 0.875rem;
     font-weight: 500;
     text-decoration: none;
@@ -147,7 +190,7 @@ body {
 }
 
 .nav-link:hover {
-    color: #fff;
+    color: var(--text-heading);
 }
 
 /* ─── Toast ──────────────────────────────────────── */
@@ -234,6 +277,6 @@ body {
 }
 
 .divider {
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid var(--border-color);
     margin: 3rem 0;
 }

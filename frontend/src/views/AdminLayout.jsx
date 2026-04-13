@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { useTheme } from '../hooks/useTheme'
 import {
     RiDashboardLine,
     RiMailLine,
@@ -10,6 +11,8 @@ import {
     RiArrowRightSLine,
     RiLogoutBoxLine,
     RiBuilding2Line,
+    RiSunLine,
+    RiMoonLine
 } from 'react-icons/ri'
 
 const navItems = [
@@ -23,27 +26,28 @@ const navItems = [
 
 export default function AdminLayout({ children, activePage, setActivePage, onLogout }) {
     const [collapsed, setCollapsed] = useState(false)
+    const { theme, toggleTheme } = useTheme()
 
     return (
-        <div style={{ display: 'flex', minHeight: '100vh', background: '#0a0b14' }}>
+        <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--bg-main)' }}>
 
             {/* ── Sidebar ── */}
             <aside style={{
                 width: collapsed ? 72 : 240,
                 flexShrink: 0,
-                background: 'linear-gradient(180deg,#10111f 0%,#0a0b14 100%)',
-                borderRight: '1px solid rgba(255,255,255,0.07)',
+                background: 'var(--sidebar-bg)',
+                borderRight: '1px solid var(--border-color)',
                 display: 'flex', flexDirection: 'column',
-                transition: 'width 0.25s ease', overflow: 'hidden',
+                transition: 'width 0.25s ease, background 0.3s ease, border-color 0.3s ease', overflow: 'hidden',
                 position: 'sticky', top: 0, height: '100vh',
             }}>
 
                 {/* Brand */}
-                <div style={{ padding: collapsed ? '1.25rem 0' : '1.5rem 1.25rem', display: 'flex', alignItems: 'center', gap: '0.6rem', borderBottom: '1px solid rgba(255,255,255,0.07)', justifyContent: collapsed ? 'center' : 'flex-start' }}>
+                <div style={{ padding: collapsed ? '1.25rem 0' : '1.5rem 1.25rem', display: 'flex', alignItems: 'center', gap: '0.6rem', borderBottom: '1px solid var(--border-color)', justifyContent: collapsed ? 'center' : 'flex-start', transition: 'border-color 0.3s ease' }}>
                     <div style={{ width: 36, height: 36, borderRadius: 10, background: 'linear-gradient(135deg,#5a6ef0,#d4a017)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                        <RiBuilding2Line size={18} color="#fff" />
+                        <RiBuilding2Line size={18} color="var(--text-heading)" />
                     </div>
-                    {!collapsed && <span style={{ color: '#fff', fontWeight: 700, fontFamily: 'Outfit,sans-serif', fontSize: '1rem', whiteSpace: 'nowrap' }}>DA Ventures</span>}
+                    {!collapsed && <span style={{ color: 'var(--text-heading)', fontWeight: 700, fontFamily: 'Outfit,sans-serif', fontSize: '1rem', whiteSpace: 'nowrap' }}>DA Ventures</span>}
                 </div>
 
                 {/* Nav items */}
@@ -57,7 +61,7 @@ export default function AdminLayout({ children, activePage, setActivePage, onLog
                                 justifyContent: collapsed ? 'center' : 'flex-start',
                                 background: active ? 'rgba(90,110,240,0.15)' : 'transparent',
                                 borderLeft: active ? '3px solid #5a6ef0' : '3px solid transparent',
-                                color: active ? '#7b95f6' : '#6b7280',
+                                color: active ? '#7b95f6' : 'var(--subtle-text)',
                                 border: 'none', cursor: 'pointer',
                                 fontWeight: active ? 600 : 400,
                                 fontSize: '0.875rem', width: '100%', textAlign: 'left',
@@ -71,8 +75,8 @@ export default function AdminLayout({ children, activePage, setActivePage, onLog
                 </nav>
 
                 {/* Bottom actions */}
-                <div style={{ padding: collapsed ? '1rem 0' : '1rem 1.25rem', borderTop: '1px solid rgba(255,255,255,0.07)', display: 'flex', flexDirection: 'column', gap: '0.5rem', alignItems: collapsed ? 'center' : 'stretch' }}>
-                    <button onClick={() => setCollapsed(!collapsed)} style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, color: '#9ca3af', padding: '0.5rem 0.75rem', cursor: 'pointer', fontSize: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
+                <div style={{ padding: collapsed ? '1rem 0' : '1rem 1.25rem', borderTop: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: '0.5rem', alignItems: collapsed ? 'center' : 'stretch', transition: 'border-color 0.3s ease' }}>
+                    <button onClick={() => setCollapsed(!collapsed)} style={{ background: 'var(--input-bg)', border: '1px solid var(--border-color)', borderRadius: 8, color: 'var(--text-muted)', padding: '0.5rem 0.75rem', cursor: 'pointer', fontSize: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', transition: 'all 0.3s ease' }}>
                         {collapsed ? <RiArrowRightSLine size={16} /> : <><RiArrowLeftSLine size={16} /><span>Collapse</span></>}
                     </button>
                     <button onClick={onLogout} style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.2)', borderRadius: 8, color: '#ef4444', padding: '0.5rem 0.75rem', cursor: 'pointer', fontSize: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
@@ -85,13 +89,16 @@ export default function AdminLayout({ children, activePage, setActivePage, onLog
             {/* ── Main Content ── */}
             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'auto' }}>
                 {/* Topbar */}
-                <header style={{ background: 'rgba(16,17,31,0.95)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,255,255,0.07)', padding: '0 1.5rem', height: 64, display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, zIndex: 10 }}>
-                    <h2 style={{ color: '#fff', fontFamily: 'Outfit,sans-serif', fontWeight: 700, fontSize: '1.1rem', margin: 0, display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                <header style={{ background: 'var(--admin-header-bg)', backdropFilter: 'blur(12px)', borderBottom: '1px solid var(--border-color)', padding: '0 1.5rem', height: 64, display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, zIndex: 10, transition: 'background-color 0.3s ease, border-color 0.3s ease' }}>
+                    <h2 style={{ color: 'var(--text-heading)', fontFamily: 'Outfit,sans-serif', fontWeight: 700, fontSize: '1.1rem', margin: 0, display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                         {(() => { const item = navItems.find(n => n.id === activePage); return item ? <><item.Icon size={18} />{item.label}</> : null })()}
                     </h2>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                        <button onClick={toggleTheme} style={{ background: 'var(--input-bg)', border: '1px solid var(--border-color)', color: 'var(--text-heading)', borderRadius: 10, width: 34, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease' }} aria-label="Toggle Theme">
+                            {theme === 'light' ? <RiMoonLine size={16} /> : <RiSunLine size={16} />}
+                        </button>
                         <span style={{ background: 'rgba(90,110,240,0.15)', border: '1px solid rgba(90,110,240,0.3)', color: '#7b95f6', borderRadius: 100, padding: '0.25rem 0.875rem', fontSize: '0.72rem', fontWeight: 600 }}>ADMIN</span>
-                        <div style={{ width: 34, height: 34, borderRadius: '50%', background: 'linear-gradient(135deg,#5a6ef0,#d4a017)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 700, fontSize: '0.875rem' }}>A</div>
+                        <div style={{ width: 34, height: 34, borderRadius: '50%', background: 'linear-gradient(135deg,#5a6ef0,#d4a017)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-heading)', fontWeight: 700, fontSize: '0.875rem' }}>A</div>
                     </div>
                 </header>
 

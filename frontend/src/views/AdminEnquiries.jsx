@@ -125,7 +125,7 @@ export default function AdminEnquiries() {
             {/* Toolbar */}
             <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
                 <div style={{ position: 'relative', maxWidth: 280, flex: 1 }}>
-                    <RiSearchLine size={16} color="#6b7280" style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
+                    <RiSearchLine size={16} color="var(--subtle-text)" style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
                     <input className="input-field" placeholder="Search by name or email..." value={search}
                         onChange={e => setSearch(e.target.value)} style={{ paddingLeft: '2.25rem' }} />
                 </div>
@@ -134,18 +134,18 @@ export default function AdminEnquiries() {
                         <button key={f} onClick={() => setFilter(f)} style={{
                             padding: '0.45rem 1rem', borderRadius: 100, border: '1px solid rgba(255,255,255,0.1)',
                             background: filter === f ? 'rgba(90,110,240,0.2)' : 'rgba(255,255,255,0.04)',
-                            color: filter === f ? '#7b95f6' : '#9ca3af',
+                            color: filter === f ? '#7b95f6' : 'var(--text-muted)',
                             fontSize: '0.78rem', fontWeight: 600, cursor: 'pointer', textTransform: 'capitalize',
                         }}>{f === 'all' ? 'All' : f}</button>
                     ))}
                 </div>
-                <span style={{ color: '#6b7280', fontSize: '0.78rem', marginLeft: 'auto' }}>{filtered.length} results</span>
+                <span style={{ color: 'var(--subtle-text)', fontSize: '0.78rem', marginLeft: 'auto' }}>{filtered.length} results</span>
             </div>
 
             {/* Table */}
             <div className="glass-card" style={{ overflowX: 'auto', minHeight: 400 }}>
                 {loading ? (
-                    <div style={{ padding: '4rem', textAlign: 'center', color: '#9ca3af', fontFamily: 'Outfit,sans-serif' }}>
+                    <div style={{ padding: '4rem', textAlign: 'center', color: 'var(--text-muted)', fontFamily: 'Outfit,sans-serif' }}>
                         Loading enquiries...
                     </div>
                 ) : error ? (
@@ -158,7 +158,7 @@ export default function AdminEnquiries() {
                         <thead>
                             <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
                                 {['#', 'Name', 'Email', 'Phone', 'Plan', 'Amount', 'Status', 'Date', 'Actions'].map(h => (
-                                    <th key={h} style={{ color: '#6b7280', fontSize: '0.72rem', fontWeight: 600, textAlign: 'left', padding: '1rem 1.25rem', textTransform: 'uppercase', letterSpacing: '0.05em', whiteSpace: 'nowrap' }}>{h}</th>
+                                    <th key={h} style={{ color: 'var(--subtle-text)', fontSize: '0.72rem', fontWeight: 600, textAlign: 'left', padding: '1rem 1.25rem', textTransform: 'uppercase', letterSpacing: '0.05em', whiteSpace: 'nowrap' }}>{h}</th>
                                 ))}
                             </tr>
                         </thead>
@@ -170,11 +170,11 @@ export default function AdminEnquiries() {
                                         onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.03)'}
                                         onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
                                         <td style={{ color: '#4b5563', fontSize: '0.78rem', padding: '0.9rem 1.25rem' }}>{i + 1}</td>
-                                        <td style={{ color: '#fff', fontWeight: 600, fontSize: '0.875rem', padding: '0.9rem 1.25rem', whiteSpace: 'nowrap' }}>{row.name}</td>
-                                        <td style={{ color: '#9ca3af', fontSize: '0.82rem', padding: '0.9rem 1.25rem' }}>
+                                        <td style={{ color: 'var(--text-heading)', fontWeight: 600, fontSize: '0.875rem', padding: '0.9rem 1.25rem', whiteSpace: 'nowrap' }}>{row.name}</td>
+                                        <td style={{ color: 'var(--text-muted)', fontSize: '0.82rem', padding: '0.9rem 1.25rem' }}>
                                             <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}><RiMailLine size={13} style={{ flexShrink: 0 }} />{row.email}</span>
                                         </td>
-                                        <td style={{ color: '#9ca3af', fontSize: '0.82rem', padding: '0.9rem 1.25rem' }}>{row.phone}</td>
+                                        <td style={{ color: 'var(--text-muted)', fontSize: '0.82rem', padding: '0.9rem 1.25rem' }}>{row.phone}</td>
                                         <td style={{ color: '#d1d5db', fontSize: '0.82rem', padding: '0.9rem 1.25rem', whiteSpace: 'nowrap' }}>{row.plan}</td>
                                         <td style={{ color: '#f0c843', fontWeight: 700, fontSize: '0.84rem', padding: '0.9rem 1.25rem' }}>{row.amount}</td>
                                         <td style={{ padding: '0.9rem 1.25rem' }}>
@@ -198,12 +198,12 @@ export default function AdminEnquiries() {
                                                     backgroundSize: '12px'
                                                 }}
                                             >
-                                                <option value="new" style={{ background: '#181929', color: '#fff', padding: '0.5rem' }}>&#x2022; New</option>
-                                                <option value="contacted" style={{ background: '#181929', color: '#fff', padding: '0.5rem' }}>&#x2022; Contacted</option>
-                                                <option value="converted" style={{ background: '#181929', color: '#fff', padding: '0.5rem' }}>&#x2022; Converted</option>
+                                                <option value="new" style={{ background: '#181929', color: 'var(--text-heading)', padding: '0.5rem' }}>&#x2022; New</option>
+                                                <option value="contacted" style={{ background: '#181929', color: 'var(--text-heading)', padding: '0.5rem' }}>&#x2022; Contacted</option>
+                                                <option value="converted" style={{ background: '#181929', color: 'var(--text-heading)', padding: '0.5rem' }}>&#x2022; Converted</option>
                                             </select>
                                         </td>
-                                        <td style={{ color: '#6b7280', fontSize: '0.78rem', padding: '0.9rem 1.25rem', whiteSpace: 'nowrap' }}>{row.date}</td>
+                                        <td style={{ color: 'var(--subtle-text)', fontSize: '0.78rem', padding: '0.9rem 1.25rem', whiteSpace: 'nowrap' }}>{row.date}</td>
                                         <td style={{ padding: '0.9rem 1.25rem', textAlign: 'center' }}>
                                             <button onClick={(e) => { e.stopPropagation(); handleDelete(row.id); }} style={{ background: 'rgba(239,68,68,0.1)', color: '#ef4444', border: '1px solid rgba(239,68,68,0.2)', borderRadius: 8, padding: '0.4rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }} onMouseEnter={e => e.currentTarget.style.background = 'rgba(239,68,68,0.2)'} onMouseLeave={e => e.currentTarget.style.background = 'rgba(239,68,68,0.1)'} title="Delete Enquiry">
                                                 <RiDeleteBinLine size={14} />
